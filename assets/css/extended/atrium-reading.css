@@ -199,7 +199,7 @@
 .reading-divider span { display: block; height: 1px; background: var(--rule-strong); }
 
 /* ── End-of-post subscribe card ── */
-.reading-subscribe { max-width: 784px; margin: 0 auto; padding: 0 32px; }
+.reading-subscribe { max-width: 784px; margin: 0 auto 48px; padding: 0 32px; }
 .reading-subscribe-card {
     background: var(--bg-card);
     border: 1px solid var(--rule-strong);
@@ -233,24 +233,6 @@
 }
 .reading-share a { color: var(--text-meta); text-decoration: none; }
 .reading-share a:hover { color: var(--text); }
-
-/* ── Post footer / tags ── */
-.reading-footer { max-width: 784px; margin: 40px auto 0; padding: 0 32px 8px; }
-.reading-footer .post-tags {
-    display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0;
-}
-.reading-footer .post-tags a {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: var(--text-meta-2);
-    text-decoration: none;
-    border: 1px solid var(--rule-strong);
-    border-radius: 4px;
-    padding: 4px 10px;
-}
-.reading-footer .post-tags a:hover { color: var(--text); border-color: var(--accent); }
 
 /* ── Highlights / key-points card (shortcode) ── */
 .highlights {
@@ -320,7 +302,7 @@
 .reading-head--plain + .reading-body { margin-top: 32px; }
 
 @media (max-width: 640px) {
-    .reading-head, .reading-hero, .reading-body, .reading-divider, .reading-subscribe, .reading-footer { padding-left: 20px; padding-right: 20px; }
+    .reading-head, .reading-hero, .reading-body, .reading-divider, .reading-subscribe { padding-left: 20px; padding-right: 20px; }
     .reading-dek { font-size: 19px; }
     .payload-body p { font-size: 12.5px; }
 }

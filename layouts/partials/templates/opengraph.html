@@ -33,8 +33,8 @@
   {{- with .Lastmod }}
     <meta property="article:modified_time" {{ .Format $ISO8601 | printf "content=%q" | safeHTMLAttr }}>
   {{- end }}
-  {{- range .GetTerms "tags" | first 6 }}
-    <meta property="article:tag" content="{{ .Page.Title | plainify }}">
+  {{- range first 6 (.Params.tags | default slice) }}
+    <meta property="article:tag" content="{{ . }}">
   {{- end }}
 {{- else }}
   <meta property="og:type" content="website">

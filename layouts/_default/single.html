@@ -51,15 +51,6 @@
   {{- if $isPost }}
   <div class="reading-divider"><span></span></div>
   {{- partial "subscribe_line.html" . }}
-
-  <footer class="reading-footer">
-    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
-    {{- with ($.GetTerms $tags) }}
-    <ul class="post-tags">
-      {{- range . }}<li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>{{- end }}
-    </ul>
-    {{- end }}
-  </footer>
   {{- end }}
 </article>
 

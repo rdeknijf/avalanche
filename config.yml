@@ -5,6 +5,9 @@ theme: papermod
 pagination:
   pagerSize: 5
 
+# No /tags/ or /categories/ pages; tags in the front matter only become metadata.
+disableKinds: [taxonomy, term]
+
 # The feeds list posts only: a standalone page directly under / has no date.
 cascade:
   - target:
@@ -132,11 +135,6 @@ params:
   #     threshold: 0.4
   #     minMatchCharLength: 0
   #     keys: ["title", "permalink", "summary", "content"]
-
-#taxonomies:
-#  category: categories
-#  tag: tags
-#  series: series
 
 menu:
   main:
