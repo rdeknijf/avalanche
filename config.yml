@@ -5,6 +5,14 @@ theme: papermod
 pagination:
   pagerSize: 5
 
+# The feeds list posts only: a standalone page directly under / has no date.
+cascade:
+  - target:
+      kind: page
+      path: "/*"
+    params:
+      hiddenInRss: true
+
 enableInlineShortcodes: true
 enableRobotsTXT: true
 buildDrafts: false
