@@ -155,6 +155,10 @@ h1, h2, h3, h4, h5, h6,
     line-height: 1;
 }
 
+.nav a { display: block; }
+
+.nav .logo { margin: auto var(--gap); }
+
 .nav .logo a {
     font-family: var(--font-serif);
     font-size: 21px;
@@ -174,23 +178,27 @@ h1, h2, h3, h4, h5, h6,
     align-items: center;
     gap: 30px;
     list-style: none;
-    margin: 0;
+    margin: auto var(--gap);
     padding: 0;
+    overflow-x: auto;
+    white-space: nowrap;
 }
+.nav-links li + li { margin-inline-start: var(--gap); }
 .nav-links a {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 16px;
     color: var(--text-muted);
     text-decoration: none;
     transition: color .15s ease;
 }
 .nav-links a:hover, .nav-links a .active { color: var(--text); }
+.nav-links a .active { font-weight: 500; border-bottom: 2px solid currentColor; }
 
 /* Circular theme toggle with bronze glyph */
 #theme-toggle {
     width: 30px; height: 30px;
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 0; margin: 0;
+    padding: 0; margin: 0 4px;
     border: 1px solid var(--rule-strong);
     border-radius: 50%;
     background: transparent;
@@ -221,8 +229,8 @@ h1, h2, h3, h4, h5, h6,
     color: var(--text-meta);
 }
 .footer-social { display: flex; gap: 18px; flex-wrap: wrap; }
-.footer a { color: var(--text-meta); text-decoration: none; transition: color .15s ease; }
-.footer a:hover { color: var(--text); }
+.footer a { color: var(--text-meta); text-decoration: none; border-bottom: 1px solid var(--secondary); transition: color .15s ease; }
+.footer a:hover { color: var(--text); border-bottom-color: var(--primary); }
 
 /* ============================================================
    Reading-progress bar (posts only)
@@ -242,6 +250,10 @@ h1, h2, h3, h4, h5, h6,
 
 /* ── Back-to-top button, warm ── */
 .top-link {
+    visibility: hidden; /* the scroll script in footer.html shows it */
+    width: 42px;
+    height: 42px;
+    padding: 12px;
     background: var(--bg-raised);
     color: var(--accent);
     border: 1px solid var(--rule-strong);
@@ -270,8 +282,8 @@ h1, h2, h3, h4, h5, h6,
 }
 @media (max-width: 520px) {
     .nav { padding: 18px 16px; flex-wrap: wrap; row-gap: 14px; }
-    .nav .logo, .nav #menu { margin: 0; }
-    .nav #menu li + li { margin-inline-start: 0; }
+    .nav .logo, .nav .nav-links { margin: 0; }
+    .nav .nav-links li + li { margin-inline-start: 0; }
     .nav-right { gap: 18px; }
     .nav-links { gap: 18px; }
 }
