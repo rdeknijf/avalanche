@@ -16,6 +16,16 @@ cascade:
     params:
       hiddenInRss: true
 
+# Setting mounts for assets and static replaces the defaults, so list those too.
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static/images/sculptures # so that Hugo can resize the covers
+      target: assets/images/sculptures
+    - source: static
+      target: static
+
 enableInlineShortcodes: true
 enableRobotsTXT: true
 buildDrafts: false

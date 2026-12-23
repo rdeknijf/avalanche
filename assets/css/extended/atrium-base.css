@@ -3,7 +3,7 @@
    Design tokens, fonts, base typography, site chrome.
    Dark-first (design spec); light mode keeps the warm parchment
    palette (contrast-safe) with the same roles, only a darker accent.
-   Fonts are loaded via <link> in extend_head.html.
+   The font files are declared in _fonts.css.
    ============================================================ */
 
 /* ── Font families ── */

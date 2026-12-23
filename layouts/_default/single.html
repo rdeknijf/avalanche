@@ -35,7 +35,7 @@
 
   {{- if and $isPost .Params.cover.image }}
   <figure class="reading-hero">
-    <img loading="eager" src="{{ .Params.cover.image | absURL }}" alt="{{ .Params.cover.alt | default .Title }}">
+    {{- partial "cover_img.html" (dict "src" .Params.cover.image "alt" (.Params.cover.alt | default .Title) "sizes" "(max-width: 904px) calc(100vw - 40px), 840px" "eager" true) }}
     {{- with .Params.cover.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
   </figure>
   {{- end }}

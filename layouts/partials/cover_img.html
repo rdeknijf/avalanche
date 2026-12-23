@@ -1,0 +1,19 @@
+{{- /* Cover image with smaller variants for small screens.
+     Params: src (path in the front matter), alt, sizes, eager (bool: the image is
+     at the top of the page, so load it first).
+     The originals stay in static/images/sculptures; config.yml also mounts that
+     directory in assets, where Hugo can resize them. */ -}}
+{{- $img := resources.Get .src }}
+{{- $loading := cond (eq .eager true) `loading="eager" fetchpriority="high"` `loading="lazy"` }}
+{{- if $img }}
+  {{- $srcset := slice }}
+  {{- range slice 480 800 1200 }}
+    {{- if lt . $img.Width }}
+      {{- $srcset = $srcset | append (printf "%s %dw" ($img.Resize (printf "%dx webp q80" .)).Permalink .) }}
+    {{- end }}
+  {{- end }}
+  {{- $srcset = $srcset | append (printf "%s %dw" (.src | absURL) $img.Width) }}
+<img {{ $loading | safeHTMLAttr }} src="{{ .src | absURL }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt }}">
+{{- else }}
+<img {{ $loading | safeHTMLAttr }} src="{{ .src | absURL }}" alt="{{ .alt }}">
+{{- end -}}

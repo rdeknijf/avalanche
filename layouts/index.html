@@ -28,7 +28,7 @@
     <article class="feature">
       {{- with $page.Params.cover.image }}
       <a class="feature-cover cover" href="{{ $page.Permalink }}" aria-label="{{ $page.Title }}">
-        <img loading="eager" src="{{ . | absURL }}" alt="{{ $page.Params.cover.alt | default $page.Title }}">
+        {{- partial "cover_img.html" (dict "src" . "alt" ($page.Params.cover.alt | default $page.Title) "sizes" "(max-width: 900px) calc(100vw - 48px), (max-width: 1280px) calc(100vw - 112px), 1168px" "eager" true) }}
       </a>
       {{- end }}
       <div class="feature-body">
@@ -48,7 +48,7 @@
       <article class="grid-card">
         {{- with $page.Params.cover.image }}
         <a class="grid-cover cover" href="{{ $page.Permalink }}" aria-label="{{ $page.Title }}">
-          <img loading="lazy" src="{{ . | absURL }}" alt="{{ $page.Params.cover.alt | default $page.Title }}">
+          {{- partial "cover_img.html" (dict "src" . "alt" ($page.Params.cover.alt | default $page.Title) "sizes" "(max-width: 900px) calc(100vw - 96px), (max-width: 1280px) calc(50vw - 152px), 488px" "eager" false) }}
         </a>
         {{- end }}
         <p class="card-meta card-meta--eyebrow"><span>{{ $page.Date.Format "Jan 2" }}</span><span>·</span><span>{{ $page.ReadingTime }} min</span></p>
